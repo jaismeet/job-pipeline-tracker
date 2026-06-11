@@ -73,10 +73,92 @@
     backdrop-filter: blur(18px);
   }
 
+  .motion-slide-up,
+  .motion-slide-left,
+  .motion-slide-right,
+  .motion-zoom {
+    animation-duration: 680ms;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.82, 0.2, 1);
+  }
+
+  .motion-slide-up {
+    animation-name: slide-up;
+  }
+
+  .motion-slide-left {
+    animation-name: slide-left;
+  }
+
+  .motion-slide-right {
+    animation-name: slide-right;
+  }
+
+  .motion-zoom {
+    animation-name: zoom-in;
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-left {
+    from {
+      opacity: 0;
+      transform: translateX(34px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-right {
+    from {
+      opacity: 0;
+      transform: translateX(-34px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes zoom-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
   @media (max-width: 640px) {
     .reveal-left,
     .reveal-right {
       transform: translateY(28px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion-slide-up,
+    .motion-slide-left,
+    .motion-slide-right,
+    .motion-zoom {
+      animation: none;
     }
   }
 }
